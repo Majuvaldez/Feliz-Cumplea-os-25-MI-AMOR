@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños, Mi Amor ❤️</title>
+    <style>
+        /* Configuración Básica y Fondo */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Corazones Flotantes de Fondo */
+        .bg-heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 75, 110, 0.3);
+            animation: floatUp 6s linear infinite;
+            bottom: -50px;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Contenedor Principal */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            z-index: 10;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            width: 450px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(0.95);
+        }
+
+        /* El Sobre (Base) */
+        .envelope {
+            position: absolute;
+            width: 450px;
+            height: 300px;
+            background-color: #ff4d6d;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            z-index: 2;
+            transition: z-index 0.6s;
+        }
+
+        /* Solapas interiores del sobre */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            z-index: 5;
+            border-left: 225px solid transparent;
+            border-right: 225px solid transparent;
+            border-bottom: 150px solid #ff758f;
+            bottom: 0;
+            left: 0;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            z-index: 4;
+            border-top: 150px solid transparent;
+            border-bottom: 150px solid transparent;
+            border-left: 225px solid #ff85a1;
+            top: 0;
+            left: 0;
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        /* Solapa Superior (Tapa) */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 225px solid transparent;
+            border-right: 225px solid transparent;
+            border-top: 150px solid #c9184a;
+            transform-origin: top;
+            transition: transform 0.4s ease, z-index 0.2s;
+            z-index: 6;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        /* Sello de Corazón */
+        .heart-seal {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ffb3c6;
+            z-index: 7;
+            top: 125px;
+            left: 200px;
+            transform: rotate(-45deg);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .heart-seal::before, .heart-seal::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ffb3c6;
+            border-radius: 50%;
+        }
+
+        .heart-seal::before { top: -25px; left: 0; }
+        .heart-seal::after { left: 25px; top: 0; }
+
+        /* La Carta (Modificada para centrarse por completo y ganar protagonismo) */
+        .letter {
+            position: absolute;
+            top: 10px;
+            width: 410px;
+            height: 280px;
+            background: #fff0f3;
+            border: 3px dashed #ff4d6d;
+            border-radius: 12px;
+            padding: 30px 25px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+            /* Animación fluida combinando posición, tamaño y opacidad */
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                        height 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                        width 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+                        opacity 0.4s ease;
+            z-index: 3;
+            opacity: 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* Decoración de la Carta */
+        .letter-bg-hearts {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            font-size: 18px;
+            color: #ff758f;
+        }
+
+        .letter h2 {
+            font-size: 22px;
+            color: #c9184a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .letter p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #4a4a4a;
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+
+        /* Pastel de Cumpleaños con CSS */
+        .cake-container {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0 10px 0;
+        }
+
+        .cake {
+            position: relative;
+            width: 90px;
+            height: 55px;
+            background: #ffb3c6;
+            border-radius: 6px 6px 0 0;
+            border-bottom: 4px solid #ff758f;
+        }
+
+        .cake::before {
+            content: 'Felices 25';
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #c9184a;
+            top: 20px;
+        }
+
+        .candle {
+            position: absolute;
+            width: 6px;
+            height: 16px;
+            background: #fff;
+            top: -16px;
+            left: 42px;
+            border-radius: 2px;
+        }
+
+        .candle::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 8px;
+            background: #ffb703;
+            border-radius: 50%;
+            top: -9px;
+            animation: flicker 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 8px #ffb703; }
+        }
+
+        /* --- ESTADO ABIERTO INTERACTIVO --- */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* La hoja se mueve al centro de la pantalla, se amplía y se muestra por completo */
+        .envelope-wrapper.open .letter {
+            transform: translateY(-120px) scale(1.1);
+            height: 500px; /* Altura ideal para albergar todo el texto y el pastel */
+            width: 440px;  /* Ancho óptimo y centrado */
+            z-index: 20;   /* Se posiciona por encima de todas las solapas del sobre */
+            opacity: 1;    /* Se vuelve completamente visible */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .envelope-wrapper.open .envelope {
+            z-index: 2; /* Mantiene la estructura trasera en su lugar */
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+            transform: scale(0) rotate(-45deg);
+        }
+        
+        /* Instrucción en pantalla */
+        .instruction {
+            position: absolute;
+            bottom: 40px;
+            color: #c9184a;
+            font-weight: 600;
+            font-size: 18px;
+            animation: pulse 1.5s infinite;
+            z-index: 25;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-heart" style="left: 10%; animation-delay: 0s;">❤️</div>
+    <div class="bg-heart" style="left: 25%; animation-delay: 2s; font-size: 30px;">💕</div>
+    <div class="bg-heart" style="left: 40%; animation-delay: 4s;">💖</div>
+    <div class="bg-heart" style="left: 60%; animation-delay: 1s; font-size: 25px;">❤️</div>
+    <div class="bg-heart" style="left: 75%; animation-delay: 3s;">💕</div>
+    <div class="bg-heart" style="left: 90%; animation-delay: 5s;">💗</div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="toggleEnvelope()">
+        
+        <div class="flap"></div>
+        
+        <div class="heart-seal"></div>
+        
+        <div class="letter">
+            <div class="letter-bg-hearts">❤️❤️</div>
+            <h2>¡Feliz Cumpleaños! 🎂</h2>
+            
+            <p>Feliz cumpleaños, mi amor. ❤️</p>
+            
+            <p>Gracias por enseñarme cosas nuevas cada día y por hacer mi vida más feliz. Hoy, en tus 25 años, quiero que sepas lo orgullosa que estoy de ti, de todo lo que has logrado y de la increíble persona que eres.</p>
+            
+            <p>Te amo muchísimo y me siento muy afortunada de compartir mi vida contigo. Deseo que este nuevo año te traiga toda la felicidad que mereces.</p>
+            
+            <p>Felices 25, mi amor. Te amo y quiero seguir construyendo una vida a tu lado. 💕</p>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="candle"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="envelope"></div>
+    </div>
+
+    <div class="instruction" id="instructionText">Haz clic en el sobre para abrirlo ✨</div>
+
+    <script>
+        function toggleEnvelope() {
+            const wrapper = document.getElementById('envelopeWrapper');
+            const instruction = document.getElementById('instructionText');
+            
+            wrapper.classList.toggle('open');
+            
+            if(wrapper.classList.contains('open')) {
+                instruction.innerText = "Haz clic de nuevo para guardarla ✨";
+            } else {
+                instruction.innerText = "Haz clic en el sobre para abrirlo ✨";
+            }
+        }
+    </script>
+</body>
+</html>
